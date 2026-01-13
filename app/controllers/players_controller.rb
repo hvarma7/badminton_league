@@ -3,10 +3,14 @@ class PlayersController < ApplicationController
     @players = Player.all
   end
 
+  def new
+    @player = Player.new
+  end
+
   def create
     @player = Player.new(player_params)
     if @player.save
-      redirect_to players_path
+      redirect_to players_path, notice: "Player added successfully!"
     else
       render :new
     end
