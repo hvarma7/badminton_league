@@ -1,0 +1,24 @@
+<h1>Players</h1>
+
+<p>
+  <%= link_to "Leaderboard", leaderboard_path %> |
+  <%= link_to "Record Match", new_match_path %>
+</p>
+
+<ul>
+  <% @players.each do |player| %>
+    <li>
+      <%= player.name %>
+      <%= button_to "Remove", player_path(player), method: :delete %>
+    </li>
+  <% end %>
+</ul>
+
+<h2>Add Player</h2>
+<%= form_with model: Player.new do |f| %>
+  <%= f.label :name %>
+  <%= f.text_field :name %>
+  <%= f.label :nickname%>
+  <%= f.text_field :nickname %>
+  <%= f.submit "Add" %>
+<% end %>

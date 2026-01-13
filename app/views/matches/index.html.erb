@@ -1,0 +1,15 @@
+<h1>Record Match</h1>
+
+<%= form_with model: Match.new do |f| %>
+  <div>
+    Winner:
+    <%= f.collection_select :winner_id, @players, :id, :name %>
+  </div>
+
+  <div>
+    Loser:
+    <%= f.collection_select :loser_id, @players, :id, :name %>
+  </div>
+
+  <%= f.submit "Record Match" %>
+<% end %>

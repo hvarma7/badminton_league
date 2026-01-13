@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_01_13_114503) do
+ActiveRecord::Schema[8.0].define(version: 2026_01_13_122839) do
   create_table "matches", force: :cascade do |t|
     t.integer "winner_id", null: false
     t.integer "loser_id", null: false
@@ -31,6 +31,6 @@ ActiveRecord::Schema[8.0].define(version: 2026_01_13_114503) do
     t.index ["nickname"], name: "index_players_on_nickname", unique: true
   end
 
-  add_foreign_key "matches", "losers"
-  add_foreign_key "matches", "winners"
+  add_foreign_key "matches", "players", column: "loser_id"
+  add_foreign_key "matches", "players", column: "winner_id"
 end

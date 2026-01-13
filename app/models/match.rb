@@ -1,6 +1,6 @@
 class Match < ApplicationRecord
-  belongs_to :winner, class_name: "Player", counter_cache: :wins
-  belongs_to :loser, class_name: "Player", counter_cache: :losses
+  belongs_to :winner, class_name: "Player", foreign_key: :winner_id, counter_cache: :wins
+  belongs_to :loser, class_name: "Player", foreign_key: :loser_id, counter_cache: :losses
 
   validate :players_exist, :players_are_different, on: %i[create]
 
